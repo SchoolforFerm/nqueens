@@ -5,10 +5,17 @@ bool solve_nqueens_util(int board[], int col, int n) {
     if (col >= n) {
         print_board(board, n); // Print the current solution
         return false; 
+	//Changed to false
+	
     }
 
     for (int i = 0; i < n; i++) {
         if (is_safe(board, i, col, n)) {
+		r add a comment, etc.
+			git add -A
+			git commit -m "Address review: clarify comment and add sample output"
+			git push
+
             board[col] = i; // Place the queen
             if (solve_nqueens_util(board, col + 1, n)) {
                 return true; // Stop if only one solution is desired
